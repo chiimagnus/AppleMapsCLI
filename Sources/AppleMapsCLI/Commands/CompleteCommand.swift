@@ -4,7 +4,11 @@ import Foundation
 struct CompleteCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "complete",
-        abstract: "Return autocomplete suggestions for a partial search query."
+        abstract: "Return autocomplete suggestions for a partial search query.",
+        discussion: """
+        Requires a nonblank partial query and a positive limit. Suggestions are not
+        verified geocoded places; resolve a selected suggestion before routing.
+        """
     )
 
     @Argument(help: "Partial query to autocomplete")

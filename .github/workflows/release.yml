@@ -62,8 +62,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          swift build -c release --disable-automatic-resolution --arch arm64
+          plist="$RUNNER_TEMP/applemaps-Info.plist"
+          cat > "$plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>dev.chiimagnus.applemapscli</string>
+          <key>CFBundleShortVersionString</key><string>${GITHUB_REF_NAME#v}</string>
+          </dict></plist>
+          PLIST
+          swift build -c release --disable-automatic-resolution --arch arm64 \
+            -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$plist"
           binary=".build/release/applemaps"
+          test "$("$binary" --version)" = "${GITHUB_REF_NAME#v}"
           test "$(lipo -archs "$binary")" = arm64
           vtool -show-build "$binary" | grep -Eq 'minos[[:space:]]+15\.6'
           "$binary" --help | grep -q 'USAGE: applemaps'
@@ -102,6 +113,9 @@ jobs:
           tar -xzf dist/applemaps-macos-arm64.tar.gz -C "$RUNNER_TEMP/verify"
           test "$(lipo -archs "$RUNNER_TEMP/verify/applemaps")" = arm64
           "$RUNNER_TEMP/verify/applemaps" --help | grep -q 'USAGE: applemaps'
+          test "$("$RUNNER_TEMP/verify/applemaps" --version)" = "${GITHUB_REF_NAME#v}"
+          "$RUNNER_TEMP/verify/applemaps" reverse --help | grep -q 'USAGE: applemaps reverse'
+          "$RUNNER_TEMP/verify/applemaps" pin --help | grep -q 'USAGE: applemaps pin'
           "$RUNNER_TEMP/verify/applemaps" directions --json-schema | python3 -c 'import json,sys; assert "via" in json.load(sys.stdin)["input"]["properties"]'
 
   publish:

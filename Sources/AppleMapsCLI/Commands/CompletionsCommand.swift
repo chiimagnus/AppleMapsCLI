@@ -4,7 +4,11 @@ import Foundation
 struct CompletionsCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "completions",
-        abstract: "Generate shell completion scripts (zsh, bash, fish)."
+        abstract: "Generate shell completion scripts (zsh, bash, fish).",
+        discussion: """
+        Specify zsh, bash or fish. Writes the completion script to stdout; does not
+        install it into the user's shell configuration. --json-schema describes the input.
+        """
     )
 
     @Argument(help: "Shell type: zsh, bash, fish")

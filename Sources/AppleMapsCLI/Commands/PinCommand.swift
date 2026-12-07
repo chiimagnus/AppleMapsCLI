@@ -5,7 +5,13 @@ import Foundation
 struct PinCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "pin",
-        abstract: "Drop a pin at a coordinate with an optional label."
+        abstract: "Drop a pin at a coordinate with an optional label.",
+        discussion: """
+        Supply two signed decimal-degree values: latitude (-90...90), longitude (-180...180).
+        Example: applemaps pin 37.3349 -122.0090 --label "Example"
+        Opens Maps using NSWorkspace. Inspect opened in the result; launching Maps is not
+        proof of a saved pin or available navigation.
+        """
     )
 
     @Argument(

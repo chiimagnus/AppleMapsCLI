@@ -65,20 +65,11 @@ swift test --disable-sandbox
 .build/debug/applemaps --help
 ```
 
-## Commands
+## Discover commands
 
-```text
-geocode      Convert an address into geographic coordinates
-reverse      Convert latitude and longitude into a formatted address
-search       Search for places and points of interest
-complete     Return autocomplete suggestions for a partial search query
-directions   Get route directions with turn-by-turn steps
-eta          Get travel time estimates to one or more destinations
-open         Construct and open Apple Maps URLs
-pin          Drop a pin at a coordinate with an optional label
-categories   List supported MapKit point-of-interest categories
-completions  Generate shell completion scripts (zsh, bash, fish)
-```
+Run the actual executable's `--help`, then `<command> --help` for detailed syntax,
+constraints, output and effects. Use `--version` to identify the installed build,
+and the advertised `--json-schema` for structured integrations.
 
 ## Quick Examples
 
@@ -194,5 +185,5 @@ install -m 755 .build/release/applemaps ~/.local/bin/applemaps
   - `Sources/AppleMapsCLI/Commands`
 - Tests use Swift Testing (`import Testing`).
 - See `AGENTS.md` for architecture and project constraints.
-- See `docs/SKILL.md` for OpenClaw AgentSkill guidance.
+- See [the Agent Skill](skills/applemaps/SKILL.md) for CLI usage by AI agents.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for Issue, PR and testing guidelines.

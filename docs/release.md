@@ -21,7 +21,8 @@ For source builds, see [README](../README.md). The binary targets macOS 15.6+ on
   **pointing to an ancestor of main**. `.github/workflows/release.yml` verifies the exact
   commit's CI and checks for an existing Release.
 - The release builds and tests a single arm64 `applemaps-macos-arm64.tar.gz`, checks macOS
-  15.6 deployment, and executes the extracted archive on a macOS 15 Apple Silicon runner before
+  15.6 deployment, embeds the tag version in the Mach-O Info.plist for `--version`,
+  and executes the extracted archive on a macOS 15 Apple Silicon runner before
   publishing. GitHub signs an artifact attestation.
 - The separate [homebrew-tap](https://github.com/chiimagnus/homebrew-tap) Formula pins that
   published archive by SHA-256. Its updater checks the latest stable Release every 6 hours and

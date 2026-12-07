@@ -4,7 +4,12 @@ import Foundation
 struct ReverseCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "reverse",
-        abstract: "Convert latitude and longitude into a formatted address."
+        abstract: "Convert latitude and longitude into a formatted address.",
+        discussion: """
+        Supply two signed decimal-degree values: latitude (-90...90), longitude (-180...180).
+        Example: applemaps reverse 37.3349 -122.0090
+        This resolves a coordinate through MapKit/CoreLocation; it does not open Maps.
+        """
     )
 
     @Argument(

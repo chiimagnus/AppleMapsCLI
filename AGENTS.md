@@ -159,6 +159,13 @@ Do not invent additional codes without updating this doc and tests.
 
 ## 4) Output contract (agent-first)
 
+- The actual executable owns progressive help, options, result schema, side effects and version.
+  Root discovery, command help and aliases must be available before service or GUI access.
+  Use ArgumentParser's declared command tree; do not maintain a parallel help command registry.
+  Invalid or mixed discovery requests return the user-error exit code. Test the real binary.
+- Keep the user Skill limited to discovery and stable operating principles; it does not
+  duplicate command tables, version-specific arguments, schema or examples.
+
 ### Global flags (applies to all commands)
 - `--format json|text|table` (`json` default)
 - `--pretty` (pretty JSON for TTY; compact JSON when piped unless `--pretty`)

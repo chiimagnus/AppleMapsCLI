@@ -4,7 +4,12 @@ import Foundation
 struct SearchCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "search",
-        abstract: "Search for places and points of interest."
+        abstract: "Search for places and points of interest.",
+        discussion: """
+        Requires a nonblank query. Use explicit --near coordinates for a local bias,
+        with a positive radius in meters; limit must be positive. Results contain matching
+        places, not a guaranteed exhaustive directory. Inspect the returned count and fields.
+        """
     )
 
     @Argument(help: "Natural-language search query")

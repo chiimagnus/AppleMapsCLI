@@ -4,7 +4,12 @@ import Foundation
 struct ETACommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "eta",
-        abstract: "Get travel time estimates to one or more destinations."
+        abstract: "Get travel time estimates to one or more destinations.",
+        discussion: """
+        Requires --from and at least one --to. Repeat --to for independent estimates
+        from the same origin, not consecutive itinerary legs. Distances are meters and
+        durations are seconds. Estimates depend on current MapKit availability.
+        """
     )
 
     @Option(name: .long, help: "Origin location query or coordinate in 'lat,lon' format")

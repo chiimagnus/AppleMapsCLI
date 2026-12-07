@@ -4,7 +4,13 @@ import Foundation
 struct DirectionsCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "directions",
-        abstract: "Get route directions with turn-by-turn steps."
+        abstract: "Get route directions with turn-by-turn steps.",
+        discussion: """
+        Requires --from and --to unless requesting schema. Repeat --via in travel order.
+        For multistop requests, each adjacent pair is routed independently; totals sum
+        the first suggested route of each leg (meters and seconds), not one continuous route.
+        Alternatives may be unavailable. A failed leg fails the itinerary; inspect diagnostics.
+        """
     )
 
     @Option(name: .long, help: "Origin location query or coordinate in 'lat,lon' format")

@@ -4,7 +4,12 @@ import Foundation
 struct CategoriesCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "categories",
-        abstract: "List supported MapKit point-of-interest categories."
+        abstract: "List supported MapKit point-of-interest categories.",
+        discussion: """
+        Prints the supported category catalog locally without a location query.
+        JSON is the default; text and table are human-readable alternatives.
+        Use --json-schema for the JSON contract.
+        """
     )
 
     @Option(name: .long, help: "Output format: json, text, table")

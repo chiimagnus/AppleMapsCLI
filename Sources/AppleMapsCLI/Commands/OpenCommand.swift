@@ -5,7 +5,13 @@ import Foundation
 struct OpenCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "open",
-        abstract: "Construct and open Apple Maps URLs."
+        abstract: "Construct and open Apple Maps URLs.",
+        discussion: """
+        Select exactly one mode: --search, --location, or --from with --to.
+        --zoom is only for --location; repeat --via only for directions.
+        Opens Maps using NSWorkspace. A successful URL dispatch does not establish that
+        a route is available or saved. Use directions for structured routing estimates.
+        """
     )
 
     @Option(name: .long, help: "Search query to open in Maps")

@@ -4,7 +4,12 @@ import Foundation
 struct GeocodeCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "geocode",
-        abstract: "Convert an address into geographic coordinates."
+        abstract: "Convert an address into geographic coordinates.",
+        discussion: """
+        Supply one address, or --stdin with UTF-8 addresses (one per line), not both.
+        Batch geocoding is sequential. Inspect per-item outcomes rather than assuming all
+        addresses resolved. Use --json-schema to discover the result shape.
+        """
     )
 
     @Argument(help: "Address query to geocode")
